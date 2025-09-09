@@ -8,7 +8,15 @@
 
 # Sistema de Machine Learning para Sensores IoT Industriais - Fase 5
 
+## 🎥 Vídeo Demonstrativo
+
+**Assista à demonstração completa do projeto**: [https://youtu.be/AuJX6i_xXR4](https://youtu.be/AuJX6i_xXR4)
+
+---
+
 ## Nome do grupo
+
+**HermesReply Challenge - Grupo 5**
 
 ## 👨‍🎓 Integrantes: 
 - Gabriella Serni Ponzetta – RM 566296
