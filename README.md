@@ -93,7 +93,7 @@ Este projeto implementa uma solução completa de **Machine Learning para sensor
 
 1. **Clonar o repositório**
    ```bash
-   git clone [URL_DO_REPOSITORIO]
+   git clone https://github.com/joao-albano/fiap-challenge3.git
    cd HermesReply-Fase5-SensorML
    ```
 
