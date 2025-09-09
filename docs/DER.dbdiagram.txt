@@ -1,0 +1,25 @@
+Table asset {
+  id uuid [pk]
+  name text [not null]
+  location text
+}
+
+Table sensor {
+  id uuid [pk]
+  asset_id uuid [not null, ref: > asset.id]
+  name text [not null]
+  type text [not null]
+  unit text [not null]
+  min_value double
+  max_value double
+}
+
+Table reading {
+  id uuid [pk]
+  sensor_id uuid [not null, ref: > sensor.id]
+  ts timestamptz [not null]
+  value double [not null]
+}
+
+Ref: sensor.asset_id > asset.id
+Ref: reading.sensor_id > sensor.id

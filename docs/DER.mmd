@@ -1,0 +1,23 @@
+erDiagram
+  ASSET ||--o{ SENSOR : has
+  SENSOR ||--o{ READING : records
+  ASSET {
+    uuid id PK
+    string name
+    string location
+  }
+  SENSOR {
+    uuid id PK
+    uuid asset_id FK
+    string name
+    string type
+    string unit
+    float min_value
+    float max_value
+  }
+  READING {
+    uuid id PK
+    uuid sensor_id FK
+    timestamp ts
+    double value
+  }

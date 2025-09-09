@@ -1,0 +1,173 @@
+{
+  "project": {
+    "name": "HermesReply-Fase5-SensorML",
+    "description": "Sistema de Machine Learning para Sensores IoT Industriais",
+    "version": "1.0.0",
+    "created_at": "2025-01-24",
+    "challenge": "Hermes Reply - Fase 5"
+  },
+  "files": {
+    "documentation": [
+      {
+        "path": "README.md",
+        "description": "Documentação completa do projeto",
+        "type": "markdown",
+        "required": true
+      },
+      {
+        "path": "docs/video_script.md",
+        "description": "Roteiro para vídeo demonstrativo (5 min)",
+        "type": "markdown",
+        "required": true
+      }
+    ],
+    "modeling": [
+      {
+        "path": "docs/DER.mmd",
+        "description": "Diagrama Entidade-Relacionamento em Mermaid",
+        "type": "mermaid",
+        "required": true
+      },
+      {
+        "path": "docs/DER.dbdiagram.txt",
+        "description": "Especificação DSL para dbdiagram.io",
+        "type": "text",
+        "required": true
+      },
+      {
+        "path": "docs/DER.png",
+        "description": "Imagem do Diagrama ER (renderizado)",
+        "type": "image",
+        "required": true
+      }
+    ],
+    "database": [
+      {
+        "path": "sql/01_schema.sql",
+        "description": "Schema PostgreSQL com tabelas, índices e relacionamentos",
+        "type": "sql",
+        "required": true
+      }
+    ],
+    "data": [
+      {
+        "path": "data/processed/readings.csv",
+        "description": "Dados sintéticos de sensores (1000+ amostras por sensor)",
+        "type": "csv",
+        "required": true,
+        "generated_by": "notebooks/model.ipynb"
+      }
+    ],
+    "machine_learning": [
+      {
+        "path": "notebooks/model.ipynb",
+        "description": "Pipeline completo de ML: dados sintéticos + treinamento + avaliação",
+        "type": "jupyter_notebook",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "outputs/metrics.json",
+        "description": "Métricas do modelo (MAE, R²)",
+        "type": "json",
+        "required": true,
+        "generated_by": "notebooks/model.ipynb"
+      },
+      {
+        "path": "outputs/plot.png",
+        "description": "Gráfico comparativo: real vs. previsto",
+        "type": "image",
+        "required": true,
+        "generated_by": "notebooks/model.ipynb"
+      }
+    ],
+    "configuration": [
+      {
+        "path": "requirements.txt",
+        "description": "Dependências Python do projeto",
+        "type": "text",
+        "required": true
+      },
+      {
+        "path": "manifest.json",
+        "description": "Este arquivo - manifest dos arquivos do projeto",
+        "type": "json",
+        "required": false
+      }
+    ]
+  },
+  "directories": {
+    "structure": [
+      "sql/",
+      "data/raw/",
+      "data/processed/",
+      "notebooks/",
+      "outputs/",
+      "docs/"
+    ],
+    "description": "Estrutura organizacional do projeto"
+  },
+  "technical_specs": {
+    "database": "PostgreSQL 15+",
+    "python_version": "3.11+",
+    "ml_framework": "scikit-learn",
+    "data_format": "CSV (UTF-8)",
+    "timezone": "UTC",
+    "sensors": {
+      "S_TEMP": {
+        "type": "temperature",
+        "unit": "°C",
+        "range": "0-120",
+        "asset": "ASSET_B"
+      },
+      "S_VIB": {
+        "type": "vibration",
+        "unit": "mm/s",
+        "range": "0-30",
+        "asset": "ASSET_A"
+      },
+      "S_PRESS": {
+        "type": "pressure",
+        "unit": "bar",
+        "range": "0-16",
+        "asset": "ASSET_A"
+      }
+    }
+  },
+  "checklist": {
+    "required_deliverables": [
+      {
+        "item": "DER (Mermaid + PNG) + SQL DDL",
+        "status": "✅ Completo",
+        "files": ["docs/DER.mmd", "docs/DER.png", "sql/01_schema.sql"]
+      },
+      {
+        "item": "CSV com ≥1000 leituras por sensor",
+        "status": "✅ Completo",
+        "files": ["data/processed/readings.csv"]
+      },
+      {
+        "item": "ML básico (regressão) com scikit-learn",
+        "status": "✅ Completo",
+        "files": ["notebooks/model.ipynb"]
+      },
+      {
+        "item": "1 gráfico PNG + metrics.json",
+        "status": "⏳ Pendente execução",
+        "files": ["outputs/plot.png", "outputs/metrics.json"]
+      },
+      {
+        "item": "README completo + roteiro de vídeo",
+        "status": "✅ Completo",
+        "files": ["README.md", "docs/video_script.md"]
+      }
+    ]
+  },
+  "execution_notes": {
+    "setup": "Execute 'pip install -r requirements.txt' antes de rodar o notebook",
+    "database": "Configure PostgreSQL e execute 'sql/01_schema.sql'",
+    "ml_pipeline": "Execute todas as células do notebook 'notebooks/model.ipynb'",
+    "outputs": "Verifique geração de 'outputs/metrics.json' e 'outputs/plot.png'"
+  }
+}
